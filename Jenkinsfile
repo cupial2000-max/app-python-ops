@@ -28,6 +28,7 @@ def runCommand(String command, boolean returnStatus = false) {
                 script {
                     docker.build(env.DOCKER_IMAGE)
                     echo "Zbudowany obraz: ${env.DOCKER_IMAGE}"
+                    runCommand("docker run --rm ${env.DOCKER_IMAGE} ls -a /app")
                 }
             }
         }
