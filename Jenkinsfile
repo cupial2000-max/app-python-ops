@@ -11,6 +11,9 @@ def runCommand(String command, boolean returnStatus = false) {
         skipDefaultCheckout(true)
         disableConcurrentBuilds()
     }
+                        parameters {
+    choice(name: 'APP_MESSAGE', choices: ['Grupa-A', 'Grupa-B'], description: 'Komunikat aplikacji')
+}
     environment {
         DOCKER_IMAGE = "dim-python:${env.BUILD_NUMBER}"
     }
