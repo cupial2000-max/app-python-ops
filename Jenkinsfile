@@ -1,7 +1,13 @@
-pipeline {
+
+
+                    pipeline {
     agent any
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+    }
     environment {
-        DOCKER_IMAGE = 'hello-world-app'
+        DOCKER_IMAGE = "dim-python:${env.BUILD_NUMBER}"
     }
     stages {
         stage('Checkout') {
@@ -9,18 +15,11 @@ pipeline {
                 git url: 'https://github.com/cupial2000-max/app-python.git', branch: 'main'
             }
         }
-
-        stage('Build Docker Image') {
+        stage('Budowanie obrazu') {
             steps {
                 script {
                     docker.build(env.DOCKER_IMAGE)
-                }
-            }
-        }
-        stage('Run Docker Container') {
-            steps {
-                script {
-                    docker.image("${env.DOCKER_IMAGE}:latest").run("-p 5000:5000")
+                    echo "Zbudowany obraz: ${env.DOCKER_IMAGE}"
                 }
             }
         }
