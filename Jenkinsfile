@@ -32,6 +32,13 @@ def runCommand(String command, boolean returnStatus = false) {
                 }
             }
         }
+        stage('Uzytkownik obrazu') {
+    steps {
+        script {
+            runCommand("docker run --rm ${env.DOCKER_IMAGE} id")
+        }
+    }
+}
         stage('Testy') {
     steps {
         script {
